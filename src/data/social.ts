@@ -13,7 +13,7 @@ export const social = {
   email: "koratnirav07@gmail.com",
   github: "https://github.com/NiravKorat24",
   linkedin: "https://www.linkedin.com/in/nirav-korat-9b133631a",
-  instagram: "",
+  instagram: "https://www.instagram.com/korat_nirav_?gwpx=aWtndjdpOW1pOGhk&utm_source=qr",
 };
 
 export type SocialKey = keyof typeof social;
