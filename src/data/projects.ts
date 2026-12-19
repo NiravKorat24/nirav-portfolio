@@ -148,39 +148,7 @@ export const projects: Project[] = [
     demo: "",
     note: "Estate Frame is a business initiative that is still evolving, not a finished software product.",
   },
-  {
-    slug: "ai-calling-agent",
-    index: "03",
-    title: "AI Calling Agent",
-    category: "AI / Automation",
-    status: "Concept",
-    year: "2026",
-    summary:
-      "An AI-powered calling automation concept designed to support business communication, customer interaction and lead follow-up.",
-    stackLabel: "Planned stack",
-    stack: ["Python", "AI APIs", "n8n", "Twilio"],
-    cover: { variant: "voice" },
-    problem:
-      "Small businesses lose leads because nobody has time to call every enquiry back quickly, ask the right questions and record what was said.",
-    objective:
-      "Explore how a voice AI agent could hold short, useful conversations, qualify leads and hand clean summaries to a human.",
-    solution:
-      "A concept for a voice agent that places or answers calls, collects key details, writes a summary and triggers follow-up steps in an automation workflow.",
-    features: [
-      { title: "Automated voice conversations", description: "Natural, scripted-but-flexible phone conversations." },
-      { title: "Customer information collection", description: "Capture names, needs and preferences during the call." },
-      { title: "Lead qualification", description: "Ask qualifying questions and score the lead." },
-      { title: "Call summaries", description: "Short written summary of every call." },
-      { title: "Follow-up automation", description: "Trigger messages or tasks after the call." },
-      { title: "CRM integration", description: "Push results into the tools a team already uses." },
-    ],
-    screenshots: [],
-    challenges: ["[PLACEHOLDER: add challenges once you start building.]"],
-    learnings: ["[PLACEHOLDER: add learnings once you start building.]"],
-    github: "",
-    demo: "",
-    note: "This is a concept. The stack listed is the planned approach, not a finished implementation.",
-  },
+ 
   {
     slug: "smart-parking",
     index: "04",
@@ -215,39 +183,7 @@ export const projects: Project[] = [
     demo: "",
     note: "This is a concept. The stack listed is the planned approach, not a finished implementation.",
   },
-  {
-    slug: "restaurant-management",
-    index: "05",
-    title: "Restaurant Management System",
-    category: "Full Stack / SaaS",
-    status: "Concept",
-    year: "2026",
-    summary:
-      "A restaurant management platform concept connecting digital ordering, kitchen operations and restaurant management through a unified interface.",
-    stackLabel: "Planned stack",
-    stack: ["Next.js", "React", "Node.js", "SQL"],
-    cover: { variant: "restaurant" },
-    problem:
-      "Orders taken on paper or across disconnected apps cause mistakes between the table, the kitchen and the counter, especially at busy hours.",
-    objective:
-      "Connect ordering, the kitchen and management in one simple system that staff can learn in minutes.",
-    solution:
-      "A concept for a platform where guests order from a QR menu, the kitchen sees orders on a display, and managers track tables and sales from a dashboard.",
-    features: [
-      { title: "QR-based ordering", description: "Guests scan and order from their table." },
-      { title: "Digital menu", description: "Easy-to-update menu with items and availability." },
-      { title: "Kitchen display system", description: "Orders appear instantly on a kitchen screen." },
-      { title: "Table management", description: "See which tables are free, ordering or waiting." },
-      { title: "Order management", description: "Track each order from placed to served." },
-      { title: "Restaurant dashboard", description: "A single view of daily operations." },
-    ],
-    screenshots: [],
-    challenges: ["[PLACEHOLDER: add challenges once you start building.]"],
-    learnings: ["[PLACEHOLDER: add learnings once you start building.]"],
-    github: "",
-    demo: "",
-    note: "This is a concept. The stack listed is the planned approach, not a finished implementation.",
-  },
+ 
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
