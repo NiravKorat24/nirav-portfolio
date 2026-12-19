@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nirav Korat — Portfolio
 
-## Getting Started
+Personal portfolio for Nirav Korat: **AI + Finance + Technology**.
+A dark, editorial site with a procedural 3D hero, built with Next.js (App Router), TypeScript,
+Tailwind CSS 4, React Three Fiber / Drei and Framer Motion.
 
-First, run the development server:
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit your content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All content lives in `src/data/`. You should rarely need to touch components.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What it controls |
+|---|---|
+| `personal.ts` | Name, taglines, hero copy, About text and interest cards, contact copy, site URL, resume path, portrait |
+| `social.ts` | Email, GitHub, LinkedIn, Instagram. **Empty strings = not shown as live links.** |
+| `projects.ts` | Project cards and detail pages (status, problem, features, stack, screenshots, links) |
+| `skills.ts` | Technical expertise groups and the honest "Building with / Learning" tag |
+| `journey.ts` | Timeline entries |
+| `currently.ts` | "Currently Exploring" cards |
+| `navigation.ts` | Navbar items (ids must match section ids) |
 
-## Learn More
+### Placeholders to replace
 
-To learn more about Next.js, take a look at the following resources:
+Search the code for `PLACEHOLDER` or check this list:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] `src/data/social.ts`: add **email**, **LinkedIn** and **Instagram** URLs.
+- [ ] `public/resume.pdf`: replace with your real resume (same file name).
+- [ ] `src/data/personal.ts` → `portrait`: add a photo in `public/images/` (the About card shows an abstract visual until then).
+- [ ] `src/data/personal.ts` → `siteUrl` or env `NEXT_PUBLIC_SITE_URL`: your real domain.
+- [ ] `src/data/projects.ts`: GitHub links (Financial Market Intelligence is private for now), screenshots for
+      Estate Frame and the concept projects, and real challenges/learnings where marked.
+- [ ] Confirm the Financial Market Intelligence live demo URL is correct.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact form
 
-## Deploy on Vercel
+The form validates input, has a honeypot field and a minimum fill time for spam protection, and never shows
+a fake success message. It works in one of three modes, chosen automatically:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Form service (recommended):** set `NEXT_PUBLIC_CONTACT_ENDPOINT` to an endpoint that accepts JSON
+   (e.g. create a free form at formspree.io and paste its URL). Messages are POSTed there.
+2. **Email fallback:** if no endpoint is set but `social.email` is, submitting opens a pre-filled email draft
+   and tells the visitor to press send in their mail app.
+3. **Not configured:** with neither, the form explains that it isn't connected yet.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 3D hero
+
+`src/components/three/` holds a fully procedural scene (chrome sphere, glass rings, wire cage, particles)
+lit by in-code Lightformers, so no models or HDR files are downloaded. It is lazy-loaded with
+`next/dynamic`, uses fewer particles and lower DPR on mobile/touch devices, stops rendering when off screen,
+stays still for `prefers-reduced-motion`, and falls back to a static CSS sphere when WebGL is unavailable.
+
+## Deploy to Vercel
+
+1. Import this repository at vercel.com/new (framework preset: Next.js).
+2. Add `NEXT_PUBLIC_SITE_URL` (and optionally `NEXT_PUBLIC_CONTACT_ENDPOINT`) in Project → Settings → Environment Variables.
+3. Deploy.
+
+## Structure
+
+```
+src/
+  app/            routes: /, /projects, /projects/[slug], /about, /contact, sitemap, robots, OG images
+  components/
+    layout/       Navbar, Footer, BackToTop, CurrentYear
+    sections/     Hero, About, Projects, Skills, Journey, Currently, Contact
+    three/        HeroVisual (loader + fallback), HeroScene, FloatingObject, SceneFallback
+    ui/           Button, ProjectCard, ProjectCover, SectionHeading, TechnologyCard, SocialLinks, ContactForm, ...
+  data/           all editable content
+  hooks/          useReducedMotion, useMediaQuery
+  lib/            utils, motion presets, contact validation
+```
