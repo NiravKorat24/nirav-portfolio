@@ -10,9 +10,9 @@
  *   instagram  e.g. "https://www.instagram.com/your-handle"
  */
 export const social = {
-  email: "",
+  email: "koratnirav07@gmail.com",
   github: "https://github.com/NiravKorat24",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/nirav-korat-9b133631a",
   instagram: "",
 };
 

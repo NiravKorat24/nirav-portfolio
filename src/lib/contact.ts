@@ -15,8 +15,18 @@ export function validateContact(v: ContactValues): ContactErrors {
   return e;
 }
 
+import { social } from "@/data/social";
+
 /**
- * Optional form backend. Set NEXT_PUBLIC_CONTACT_ENDPOINT to any service that accepts a JSON POST
+ * Form backend. Set NEXT_PUBLIC_CONTACT_ENDPOINT to any service that accepts a JSON POST
  * (for example a Formspree form URL). Without it, the form falls back to opening an email draft.
  */
-export const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+/**
+ * Where form messages go:
+ *  1. NEXT_PUBLIC_CONTACT_ENDPOINT, if set (e.g. a Formspree form URL).
+ *  2. Otherwise FormSubmit (formsubmit.co), which emails messages to social.email for free with no account.
+ *     The very first message triggers a one-time "Activate form" email to that inbox; click it once.
+ */
+export const contactEndpoint =
+  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
+  (social.email ? `https://formsubmit.co/ajax/${encodeURIComponent(social.email)}` : "");

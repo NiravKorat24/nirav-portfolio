@@ -77,9 +77,17 @@ export function ContactForm() {
       const res = await fetch(contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          _subject: `Portfolio: ${values.subject}`,
+          _replyto: values.email,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
+      // FormSubmit answers 200 with success "false" when the form still needs activation.
+      if (!res.ok || data.success === false || data.success === "false") throw new Error(data.message ?? String(res.status));
       setStatus({ kind: "sent" });
       setValues(empty);
       setTouched({});
@@ -162,7 +170,7 @@ export function ContactForm() {
         <p id="contact-mode" className="flex items-center gap-2 text-[13px] text-muted">
           {mode === "endpoint" ? (
             <>
-              <Send size={13} aria-hidden /> Sent securely through the contact form service.
+              <Send size={13} aria-hidden /> Goes straight to my inbox.
             </>
           ) : mode === "mailto" ? (
             <>

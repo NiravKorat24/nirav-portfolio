@@ -31,7 +31,7 @@ All content lives in `src/data/`. You should rarely need to touch components.
 
 Search the code for `PLACEHOLDER` or check this list:
 
-- [ ] `src/data/social.ts`: add **email**, **LinkedIn** and **Instagram** URLs.
+- [x] Email and LinkedIn added. Instagram is still empty in `src/data/social.ts`.
 - [ ] `public/resume.pdf`: replace with your real resume (same file name).
 - [ ] `src/data/personal.ts` → `portrait`: add a photo in `public/images/` (the About card shows an abstract visual until then).
 - [ ] `src/data/personal.ts` → `siteUrl` or env `NEXT_PUBLIC_SITE_URL`: your real domain.
@@ -39,13 +39,17 @@ Search the code for `PLACEHOLDER` or check this list:
       Estate Frame and the concept projects, and real challenges/learnings where marked.
 - [ ] Confirm the Financial Market Intelligence live demo URL is correct.
 
+See [docs/EDITING_PROJECTS.md](docs/EDITING_PROJECTS.md) for a step-by-step guide to the Projects section.
+
 ## Contact form
 
 The form validates input, has a honeypot field and a minimum fill time for spam protection, and never shows
 a fake success message. It works in one of three modes, chosen automatically:
 
-1. **Form service (recommended):** set `NEXT_PUBLIC_CONTACT_ENDPOINT` to an endpoint that accepts JSON
-   (e.g. create a free form at formspree.io and paste its URL). Messages are POSTed there.
+1. **Default: FormSubmit.** Messages are emailed to `social.email` through formsubmit.co (free, no account).
+   The first message sends a one-time **"Activate form"** email to that inbox; click it once and every later
+   message arrives normally. To use another service instead, set `NEXT_PUBLIC_CONTACT_ENDPOINT`
+   (e.g. a Formspree URL).
 2. **Email fallback:** if no endpoint is set but `social.email` is, submitting opens a pre-filled email draft
    and tells the visitor to press send in their mail app.
 3. **Not configured:** with neither, the form explains that it isn't connected yet.
