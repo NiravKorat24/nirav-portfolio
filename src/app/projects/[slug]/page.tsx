@@ -51,14 +51,18 @@ function Text({ children }: { children: string }) {
   return <p className={cn("max-w-[64ch] text-lg leading-relaxed text-fg-2", isPlaceholder(children) && "placeholder-text")}>{children}</p>;
 }
 
-function LinkSlot({ href, label, kind }: { href: string; label: string; kind: "github" | "demo" }) {
+function LinkSlot({ href, label, kind, note }: { href: string; label: string; kind: "github" | "demo"; note?: string }) {
   if (!href) {
     return (
       <div className="flex items-center gap-3 rounded-2xl border border-dashed border-line-strong p-4 text-sm">
         {kind === "github" ? <GithubIcon size={18} /> : <ExternalLink size={18} aria-hidden />}
         <div>
           <p className="text-fg">{label}</p>
-          <p className="placeholder-text text-xs">Not available yet. Add the URL in src/data/projects.ts.</p>
+          {note ? (
+            <p className="text-xs text-muted">{note}</p>
+          ) : (
+            <p className="placeholder-text text-xs">Not available yet. Add the URL in src/data/projects.ts.</p>
+          )}
         </div>
       </div>
     );
@@ -245,7 +249,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </Block>
         <Block index={num()} title="Links">
           <div className="flex flex-wrap gap-4">
-            <LinkSlot href={project.github} label="Source on GitHub" kind="github" />
+            <LinkSlot href={project.github} label="Source on GitHub" kind="github" note={project.githubNote} />
             <LinkSlot href={project.demo} label={project.demoLabel ?? "Live demo"} kind="demo" />
           </div>
         </Block>

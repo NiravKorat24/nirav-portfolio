@@ -35,6 +35,8 @@ export type Project = {
   challenges: string[];
   learnings: string[];
   github: string;
+  /** Shown instead of the "not available yet" placeholder when the source stays private. */
+  githubNote?: string;
   demo: string;
   /** Button text for `demo`. Defaults to "Live demo". */
   demoLabel?: string;
@@ -122,13 +124,19 @@ export const projects: Project[] = [
     index: "02",
     title: "S-App",
     category: "Real Estate Technology / Business Operations",
-    status: "In Development",
+    status: "Completed",
     year: "2026",
     summary:
       "A private project, inventory and sales platform for Silvassa Group, with a web portal and a mobile app that share one live view of every building and unit.",
     stackLabel: "Built with",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "React Native", "Expo", "Three.js", "Tailwind CSS"],
-    cover: { variant: "inventory" },
+    cover: {
+      variant: "inventory",
+      image: {
+        src: "/images/projects/s-app/dashboard.webp",
+        alt: "S-App admin dashboard with unit totals, inventory by project and monthly booking charts, filled with sample data",
+      },
+    },
     problem:
       "A real estate group sells many units across several projects through many people. Everyone needs the same answer to which flats are available, and two people must never be able to sell the same one.",
     objective:
@@ -145,7 +153,33 @@ export const projects: Project[] = [
       { title: "Dashboards & reports", description: "Inventory, booking, buyer and share reports with CSV, Excel and PDF downloads." },
       { title: "Activity log", description: "Changes to business records are logged with the person who made them." },
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/images/projects/s-app/dashboard.webp",
+        alt: "Admin dashboard with unit totals and monthly charts",
+        caption: "Admin dashboard: live totals, inventory by project and monthly activity.",
+      },
+      {
+        src: "/images/projects/s-app/inventory.webp",
+        alt: "Floor grid of a tower with units coloured by status",
+        caption: "Unit inventory: every floor and unit, coloured by status.",
+      },
+      {
+        src: "/images/projects/s-app/site-3d.webp",
+        alt: "3D view of three towers with units coloured by status",
+        caption: "Interactive 3D site view, generated from the inventory.",
+      },
+      {
+        src: "/images/projects/s-app/reports.webp",
+        alt: "Reports page with filters and CSV, Excel and PDF download buttons",
+        caption: "Reports with CSV, Excel and PDF downloads.",
+      },
+      {
+        src: "/images/projects/s-app/mobile.webp",
+        alt: "Three mobile app screens: home, unit inventory and 3D view",
+        caption: "Mobile app: home, units and 3D view.",
+      },
+    ],
     architecture: [
       { layer: "Web portal", detail: "Next.js App Router portal used by all three roles, hosted on Vercel." },
       { layer: "Mobile app", detail: "React Native and Expo app for projects, inventory, the 3D view and sharing." },
@@ -158,17 +192,22 @@ export const projects: Project[] = [
       "Hiding buttons does not protect data, so permissions are enforced by row-level security in the database.",
       "The web portal and mobile app need to behave the same way, which led to a shared package for types and form rules.",
     ],
-    learnings: ["[PLACEHOLDER: add what you learned while building S-App.]"],
+    learnings: [
+      "Putting access and booking rules in the database keeps every app on top of it consistent.",
+      "Sharing types and form rules in one package stops the web and mobile apps from drifting apart.",
+      "End-to-end tests for each role catch permission mistakes that type checks cannot see.",
+    ],
     github: "",
+    githubNote: "Private repository.",
     demo: "https://silvassa-connect.vercel.app/dashboard",
     demoLabel: "Open S-App (sign-in required)",
-    note: "S-App is a private system for Silvassa Group. The link opens its sign-in page, and the source code is in a private repository.",
+    note: "S-App is a private system for Silvassa Group. The link opens its sign-in page, and every screenshot here uses made-up sample data.",
   },
  
  
   {
     slug: "smart-parking",
-    index: "04",
+    index: "03",
     title: "Smart Parking SaaS",
     category: "AI / IoT / SaaS",
     status: "Concept",

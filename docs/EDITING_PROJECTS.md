@@ -19,6 +19,7 @@ Open `src/data/projects.ts`, find the project by its `title`, and edit the field
 | `challenges`, `learnings` | Bullet lists. Text starting with `[PLACEHOLDER` shows in yellow italics |
 | `github`, `demo` | Buttons. Leave `""` to show "not available yet" |
 | `demoLabel` | Optional text for the demo button. Without it the button says "Live demo" |
+| `githubNote` | Optional text when the source stays private, for example "Private repository." |
 | `note` | Small grey note under the summary. Delete to hide |
 
 ## Add screenshots or a cover image
