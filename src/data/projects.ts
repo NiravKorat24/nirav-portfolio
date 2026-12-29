@@ -23,7 +23,7 @@ export type Project = {
   stack: string[];
   /** Visual theme for the generated cover artwork. */
   cover: {
-    variant: "market" | "estate" | "voice" | "parking" | "restaurant";
+    variant: "market" | "estate" | "voice" | "parking" | "restaurant" | "inventory";
     image?: { src: string; alt: string };
   };
   problem: string;
@@ -36,6 +36,8 @@ export type Project = {
   learnings: string[];
   github: string;
   demo: string;
+  /** Button text for `demo`. Defaults to "Live demo". */
+  demoLabel?: string;
   note?: string;
 };
 
@@ -116,8 +118,55 @@ export const projects: Project[] = [
     note: "The source code is in a private repository for now.",
   },
   {
-    slug: "estate-frame",
+    slug: "s-app",
     index: "02",
+    title: "S-App",
+    category: "Real Estate Technology / Business Operations",
+    status: "In Development",
+    year: "2026",
+    summary:
+      "A private project, inventory and sales platform for Silvassa Group, with a web portal and a mobile app that share one live view of every building and unit.",
+    stackLabel: "Built with",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "React Native", "Expo", "Three.js", "Tailwind CSS"],
+    cover: { variant: "inventory" },
+    problem:
+      "A real estate group sells many units across several projects through many people. Everyone needs the same answer to which flats are available, and two people must never be able to sell the same one.",
+    objective:
+      "Give admins, partners and team members one private system for projects, unit inventory, buyers and sharing, where each person sees only what their role allows.",
+    solution:
+      "A Next.js web portal and an Expo mobile app on a shared Supabase backend. Access rules and booking logic live in the PostgreSQL database itself, so both apps follow the same rules.",
+    features: [
+      { title: "Role-based access", description: "Admin, partner and user roles, with per-project permissions for partners." },
+      { title: "Unit inventory", description: "Floors and units generated from building settings, with bulk edits and unit search." },
+      { title: "Interactive 3D site view", description: "Towers drawn from the inventory, with units coloured by status and clickable." },
+      { title: "Bookings & buyers", description: "Reserve, sell and cancel units, with co-applicants, payment status and private buyer documents." },
+      { title: "WhatsApp sharing", description: "Share project and unit details built from real data, with message templates and a share history." },
+      { title: "Expiring brochure links", description: "Short links to shareable brochures that stop working after seven days." },
+      { title: "Dashboards & reports", description: "Inventory, booking, buyer and share reports with CSV, Excel and PDF downloads." },
+      { title: "Activity log", description: "Changes to business records are logged with the person who made them." },
+    ],
+    screenshots: [],
+    architecture: [
+      { layer: "Web portal", detail: "Next.js App Router portal used by all three roles, hosted on Vercel." },
+      { layer: "Mobile app", detail: "React Native and Expo app for projects, inventory, the 3D view and sharing." },
+      { layer: "Shared code", detail: "One TypeScript package for the types, form rules and share messages used by both apps." },
+      { layer: "Backend", detail: "Supabase with PostgreSQL, sign-in, row-level security and private file storage." },
+      { layer: "Quality", detail: "Type checks, lint, database permission tests and end-to-end browser tests in GitHub Actions." },
+    ],
+    challenges: [
+      "Two people can try to book the same flat at once, so each booking locks the unit in the database before changing it.",
+      "Hiding buttons does not protect data, so permissions are enforced by row-level security in the database.",
+      "The web portal and mobile app need to behave the same way, which led to a shared package for types and form rules.",
+    ],
+    learnings: ["[PLACEHOLDER: add what you learned while building S-App.]"],
+    github: "",
+    demo: "https://silvassa-connect.vercel.app/dashboard",
+    demoLabel: "Open S-App (sign-in required)",
+    note: "S-App is a private system for Silvassa Group. The link opens its sign-in page, and the source code is in a private repository.",
+  },
+  {
+    slug: "estate-frame",
+    index: "03",
     title: "Estate Frame",
     category: "Real Estate Technology / Creative Studio",
     status: "In Development",

@@ -18,6 +18,7 @@ Open `src/data/projects.ts`, find the project by its `title`, and edit the field
 | `architecture` | Optional layered list. Delete the field to hide the section |
 | `challenges`, `learnings` | Bullet lists. Text starting with `[PLACEHOLDER` shows in yellow italics |
 | `github`, `demo` | Buttons. Leave `""` to show "not available yet" |
+| `demoLabel` | Optional text for the demo button. Without it the button says "Live demo" |
 | `note` | Small grey note under the summary. Delete to hide |
 
 ## Add screenshots or a cover image
@@ -34,7 +35,7 @@ Open `src/data/projects.ts`, find the project by its `title`, and edit the field
    cover: { variant: "estate", image: { src: "/images/projects/estate-frame/home.webp", alt: "Estate Frame homepage" } },
    ```
    Without `image`, the card shows the generated artwork for that `variant`
-   (`market`, `estate`, `voice`, `parking` or `restaurant`).
+   (`market`, `estate`, `voice`, `parking`, `restaurant` or `inventory`).
 
 ## Add a new project
 

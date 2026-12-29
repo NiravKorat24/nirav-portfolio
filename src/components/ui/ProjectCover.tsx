@@ -148,6 +148,35 @@ function Art({ variant }: { variant: Project["cover"]["variant"] }) {
           ))}
         </Frame>
       );
+    case "inventory":
+      return (
+        <Frame>
+          {[0, 1, 2].map((t) => {
+            const floors = [7, 9, 6][t];
+            return (
+              <g key={t} transform={`translate(${175 + t * 160} ${420 - floors * 34})`}>
+                <rect x="-10" y="-10" width="140" height={floors * 34 + 10} rx="8" fill="#151A25" stroke="white" strokeOpacity="0.12" />
+                {Array.from({ length: floors * 4 }).map((_, i) => {
+                  const state = (i * 7 + t * 5) % 9;
+                  return (
+                    <rect
+                      key={i}
+                      x={(i % 4) * 31}
+                      y={Math.floor(i / 4) * 34}
+                      width="27"
+                      height="24"
+                      rx="4"
+                      fill={state < 3 ? "#8B7CFF" : state < 5 ? "#65C9FF" : "white"}
+                      fillOpacity={state < 5 ? 0.55 : 0.07}
+                    />
+                  );
+                })}
+              </g>
+            );
+          })}
+          <path d="M80 420H720" stroke="white" strokeOpacity="0.15" />
+        </Frame>
+      );
     case "market":
     default:
       return (

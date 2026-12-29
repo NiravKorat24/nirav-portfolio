@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </p>
         )}
         <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--d": "300ms" } as React.CSSProperties}>
-          {project.demo && <ButtonLink href={project.demo}>Live demo</ButtonLink>}
+          {project.demo && <ButtonLink href={project.demo}>{project.demoLabel ?? "Live demo"}</ButtonLink>}
           {project.github && (
             <ButtonLink href={project.github} variant="ghost" icon={<GithubIcon size={16} />}>
               Source on GitHub
@@ -246,7 +246,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <Block index={num()} title="Links">
           <div className="flex flex-wrap gap-4">
             <LinkSlot href={project.github} label="Source on GitHub" kind="github" />
-            <LinkSlot href={project.demo} label="Live demo" kind="demo" />
+            <LinkSlot href={project.demo} label={project.demoLabel ?? "Live demo"} kind="demo" />
           </div>
         </Block>
       </div>
