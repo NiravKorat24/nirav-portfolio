@@ -164,39 +164,7 @@ export const projects: Project[] = [
     demoLabel: "Open S-App (sign-in required)",
     note: "S-App is a private system for Silvassa Group. The link opens its sign-in page, and the source code is in a private repository.",
   },
-  {
-    slug: "estate-frame",
-    index: "03",
-    title: "Estate Frame",
-    category: "Real Estate Technology / Creative Studio",
-    status: "In Development",
-    year: "2026",
-    summary:
-      "A real estate creative studio focused on transforming property marketing through modern websites, AI-generated content, digital experiences and visual storytelling.",
-    stackLabel: "Built with",
-    stack: ["Next.js", "React", "JavaScript", "HTML & CSS", "AI creative tools"],
-    cover: { variant: "estate" },
-    problem:
-      "Many real estate developers still market projects with static brochures and dated websites, which makes it hard for buyers to understand a project and for developers to capture serious leads.",
-    objective:
-      "Help property developers present their projects through modern websites, compelling visuals and digital experiences that make buyers want to know more.",
-    solution:
-      "Estate Frame is an evolving studio initiative that combines web development, AI-assisted content creation and visual storytelling into marketing packages for real estate projects.",
-    features: [
-      { title: "Real estate websites", description: "Modern, fast project and company websites for developers." },
-      { title: "Property marketing campaigns", description: "Digital campaigns built around a project's story." },
-      { title: "AI-generated content", description: "AI-assisted visuals and copy to speed up creative production." },
-      { title: "Project showcase pages", description: "Dedicated pages presenting amenities, layouts and locations." },
-      { title: "Interactive visualizations", description: "Exploring interactive ways to present properties online." },
-      { title: "Lead-generation concepts", description: "Enquiry flows designed to turn visitors into conversations." },
-    ],
-    screenshots: [],
-    challenges: ["[PLACEHOLDER: add the real challenges you have faced while building Estate Frame.]"],
-    learnings: ["[PLACEHOLDER: add what you have learned so far.]"],
-    github: "",
-    demo: "",
-    note: "Estate Frame is a business initiative that is still evolving, not a finished software product.",
-  },
+ 
  
   {
     slug: "smart-parking",
